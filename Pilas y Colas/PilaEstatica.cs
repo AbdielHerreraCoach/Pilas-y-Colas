@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Pilas_y_Colas
+﻿namespace Pilas_y_Colas
 {
     internal class PilaEstatica
     {
@@ -19,33 +13,34 @@ namespace Pilas_y_Colas
             tope = -1;
         }
 
-        public void Push(int dato)
+        public bool Push(int dato)
         {
             if (tope == max - 1)
-                Console.WriteLine("Pila llena");
-            else
-                pila[++tope] = dato;
+                return false;
+
+            pila[++tope] = dato;
+            return true;
         }
 
-        public void Pop()
+        public bool Pop()
         {
             if (tope == -1)
-                Console.WriteLine("Pila vacía");
-            else
-                tope--;
+                return false;
+
+            tope--;
+            return true;
         }
 
-        public void Mostrar()
+        public string Mostrar()
         {
             if (tope == -1)
-            {
-                Console.WriteLine("Pila vacía");
-                return;
-            }
+                return "Pila vacía";
 
-            Console.WriteLine("");
+            string resultado = "Contenido de la pila:\n";
             for (int i = tope; i >= 0; i--)
-                Console.WriteLine(pila[i]);
+                resultado += pila[i] + "\n";
+
+            return resultado;
         }
     }
 }

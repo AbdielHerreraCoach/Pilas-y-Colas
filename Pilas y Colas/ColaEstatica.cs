@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Pilas_y_Colas
+﻿namespace Pilas_y_Colas
 {
     internal class ColaEstatica
     {
@@ -19,33 +13,34 @@ namespace Pilas_y_Colas
             fin = -1;
         }
 
-        public void Enqueue(int dato)
+        public bool Enqueue(int dato)
         {
             if (fin == max - 1)
-                Console.WriteLine("Cola llena");
-            else
-                cola[++fin] = dato;
+                return false;
+
+            cola[++fin] = dato;
+            return true;
         }
 
-        public void Dequeue()
+        public bool Dequeue()
         {
             if (frente > fin)
-                Console.WriteLine("Cola vacía");
-            else
-                frente++;
+                return false;
+
+            frente++;
+            return true;
         }
 
-        public void Mostrar()
+        public string Mostrar()
         {
             if (frente > fin)
-            {
-                Console.WriteLine("Cola vacía");
-                return;
-            }
+                return "Cola vacía";
 
-            Console.WriteLine("");
+            string resultado = "Contenido de la cola:\n";
             for (int i = frente; i <= fin; i++)
-                Console.WriteLine(cola[i]);
+                resultado += cola[i] + "\n";
+
+            return resultado;
         }
     }
 }
